@@ -1,20 +1,61 @@
 # parser_Selenium
 
-Simple Selenium + BeautifulSoup scraper with Django ORM integration.
+Невеликий проєкт для автоматизованого збору даних через Selenium і парсингу HTML за допомогою BeautifulSoup
+з подальшим збереженням у базу даних через Django ORM.
 
-## Setup
+## Можливості
 
-1) Create and activate a virtual environment.
-2) Install dependencies:
+- Запуск браузера через Selenium для сторінок з динамічним контентом.
+- Парсинг HTML-структури через BeautifulSoup.
+- Збереження результатів у базу даних через Django ORM.
+- Гнучка модульна структура для розширення під нові джерела.
+
+## Структура проєкту
+
+```
+project/
+  modules/
+    1_get_info.py
+braincom_project/
+result/
+requirements.txt
+```
+
+## Вимоги
+
+- Python 3.10+ (рекомендовано)
+- Google Chrome
+- ChromeDriver у PATH
+
+## Встановлення
+
+1) Створіть і активуйте віртуальне середовище.
+2) Встановіть залежності:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-3) Ensure ChromeDriver is available on PATH.
+3) Переконайтесь, що ChromeDriver доступний у PATH:
 
-## Run
+```bash
+chromedriver --version
+```
+
+## Запуск
+
+Запустіть основний модуль збору даних:
 
 ```bash
 python project/modules/1_get_info.py
 ```
+
+## Результат
+
+Зібрані дані зберігаються у базі даних (через Django ORM).
+За потреби результати можна також зберігати у файли в директорії `result/`.
+
+## Нотатки
+
+- Якщо сайт використовує сильний захист або капчу, потрібно додатково налаштовувати Selenium.
+- Для великого обсягу даних бажано вмикати логування та робити паузи між запитами.
