@@ -133,12 +133,12 @@ except AttributeError:
 product['specs'] = extract_specs(soup)
 
 # Map specific specs to product fields
-product['manufacturer'] = get_spec_value(product['specs'], ['Виробник'])
-product['color'] = get_spec_value(product['specs'], ['Колір'])
-product['memory'] = get_spec_value(product['specs'], ["Вбудована пам'ять"])
-product['sku'] = get_spec_value(product['specs'], ['Штрихкод'])
-product['diagonal'] = get_spec_value(product['specs'], ['Діагональ екрану'])
-product['resolution'] = get_spec_value(product['specs'], ['Роздільна здатність екрану'])
+product['manufacturer'] = product['specs'].get('Виробник', None)
+product['color'] = product['specs'].get('Колір', None)
+product['memory'] = product['specs'].get("Вбудована пам'ять", None)
+product['sku'] = product['specs'].get('Штрихкод', None)
+product['diagonal'] = product['specs'].get('Діагональ екрану', None)
+product['resolution'] = product['specs'].get('Роздільна здатність екрану', None)
 
 
 # Debug print: show all extracted product fields
